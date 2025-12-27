@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | FEDF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+  <h2>FEDF Login</h2>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <div class="role-box">
+    <label><input type="radio" name="role" value="student"> Student</label>
+    <label><input type="radio" name="role" value="teacher"> Teacher</label>
+  </div>
+
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+  const u = username.value;
+  const role = document.querySelector('input[name="role"]:checked');
+
+  if(!role) return;
+
+  if(role.value === "student"){
+    location.href = "feedback.html";
+  } else {
+    let course = "FEDF";
+    if(u === "teacher2") course = "BEDF";
+    if(u === "teacher3") course = "FSD";
+    if(u === "teacher4") course = "DS";
+
+    localStorage.setItem("teacherCourse", course);
+    location.href = "teacher.html";
+  }
+}
+</script>
+
+</body>
+</html>

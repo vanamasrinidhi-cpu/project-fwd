@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teacher Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Teacher Feedback Dashboard</h2>
+  <div id="output"></div>
+</div>
+
+<script>
+const names = {
+  FEDF: "Front End Development Frameworks",
+  BEDF: "Back End Development Frameworks",
+  FSD: "Full Stack Development",
+  DS: "Data Science"
+};
+
+const teacherCourse = localStorage.getItem("teacherCourse");
+const feedback = JSON.parse(localStorage.getItem("feedback")) || [];
+
+feedback.filter(f => f.course === teacherCourse).forEach(f => {
+  output.innerHTML += `
+    <div class="section">
+      <h3>${names[f.course]}</h3>
+      <p>Conceptual Understanding: ${f.concept}/5</p>
+      <p>Real Life Examples: ${f.reallife}/5</p>
+      <p>Doubt Clarification: ${f.doubt}/5</p>
+      <strong>Overall: ${f.overall}/5</strong>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>

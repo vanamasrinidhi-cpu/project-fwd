@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Feedback</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Course Feedback Form</h2>
+
+  <!-- Course Dropdown -->
+  <div class="section">
+    <h3>Select Course</h3>
+    <select id="course">
+      <option value="">-- Select Course --</option>
+      <option value="FEDF">Front End Development Frameworks</option>
+      <option value="BEDF">Back End Development Frameworks</option>
+      <option value="FSD">Full Stack Development</option>
+      <option value="DS">Data Science</option>
+    </select>
+  </div>
+
+  <!-- Q1 -->
+  <div class="section">
+    <h3>1. Conceptual Understanding</h3>
+    <div class="rating">
+      <input type="radio" id="c1" name="concept" value="1"><label for="c1">1</label>
+      <input type="radio" id="c2" name="concept" value="2"><label for="c2">2</label>
+      <input type="radio" id="c3" name="concept" value="3"><label for="c3">3</label>
+      <input type="radio" id="c4" name="concept" value="4"><label for="c4">4</label>
+      <input type="radio" id="c5" name="concept" value="5"><label for="c5">5</label>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="section">
+    <h3>2. Real Life Examples Usage</h3>
+    <div class="rating">
+      <input type="radio" id="r1" name="reallife" value="1"><label for="r1">1</label>
+      <input type="radio" id="r2" name="reallife" value="2"><label for="r2">2</label>
+      <input type="radio" id="r3" name="reallife" value="3"><label for="r3">3</label>
+      <input type="radio" id="r4" name="reallife" value="4"><label for="r4">4</label>
+      <input type="radio" id="r5" name="reallife" value="5"><label for="r5">5</label>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="section">
+    <h3>3. Doubt Clarification</h3>
+    <div class="rating">
+      <input type="radio" id="d1" name="doubt" value="1"><label for="d1">1</label>
+      <input type="radio" id="d2" name="doubt" value="2"><label for="d2">2</label>
+      <input type="radio" id="d3" name="doubt" value="3"><label for="d3">3</label>
+      <input type="radio" id="d4" name="doubt" value="4"><label for="d4">4</label>
+      <input type="radio" id="d5" name="doubt" value="5"><label for="d5">5</label>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="section">
+    <h3>4. Overall Rating</h3>
+    <div class="rating">
+      <input type="radio" id="o1" name="overall" value="1"><label for="o1">1</label>
+      <input type="radio" id="o2" name="overall" value="2"><label for="o2">2</label>
+      <input type="radio" id="o3" name="overall" value="3"><label for="o3">3</label>
+      <input type="radio" id="o4" name="overall" value="4"><label for="o4">4</label>
+      <input type="radio" id="o5" name="overall" value="5"><label for="o5">5</label>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <button onclick="submitFeedback()">Submit Feedback</button>
+  <p class="success" id="success">Feedback submitted successfully!</p>
+</div>
+
+<script>
+function submitFeedback() {
+  const courseValue = document.getElementById("course").value;
+
+  const concept = document.querySelector('input[name="concept"]:checked');
+  const reallife = document.querySelector('input[name="reallife"]:checked');
+  const doubt = document.querySelector('input[name="doubt"]:checked');
+  const overall = document.querySelector('input[name="overall"]:checked');
+
+  if (!courseValue || !concept || !reallife || !doubt || !overall) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  const data = {
+    course: courseValue,
+    concept: concept.value,
+    reallife: reallife.value,
+    doubt: doubt.value,
+    overall: overall.value
+  };
+
+  let feedback = JSON.parse(localStorage.getItem("feedback")) || [];
+  feedback.push(data);
+  localStorage.setItem("feedback", JSON.stringify(feedback));
+
+  document.getElementById("success").style.display = "block";
+}
+</script>
+
+</body>
+</html>
